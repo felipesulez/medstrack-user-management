@@ -1,7 +1,8 @@
 package com.medstrack.Medstrack.controller;
 
-import com.medstrack.Medstrack.service.UserService;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.medstrack.Medstrack.dto.RegisterUserDTO;
+import com.medstrack.Medstrack.service.UserService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -10,11 +11,13 @@ import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.verify;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @WebMvcTest(UserController.class)
-@AutoConfigureMockMvc(addFilters = false) // 🛡️ Desactiva la seguridad para este test
+@AutoConfigureMockMvc(addFilters = false)
 class UserControllerTest {
 
     @Autowired
@@ -27,23 +30,26 @@ class UserControllerTest {
     private ObjectMapper objectMapper;
 
     @Test
-    void deberiaRegistrarUsuarioCorrectamente() throws Exception {
+    void shouldRegisterUserSuccesfully() throws Exception {
 
-        // 1. Datos de entrada (JSON)
+
         String requestJson = """
         {
-          "correo": "felipe@medstrack.com",
-          "nombre": "Felipe",
+          "email": "felipe@medstrack.com",
+          "name": "Felipe",
           "password": "Medstrack1"
         }
         """;
 
-        // 2. Ejecución y Verificación
+
         mockMvc.perform(
-                        post("/api/usuarios/registro")
+                        post("/api/users/register")
                                 .contentType(MediaType.APPLICATION_JSON)
                                 .content(requestJson)
                 )
-                .andExpect(status().isOk()); // ✅ Cambiado a isOk porque tu controller devuelve 200
+                .andExpect(status().isCreated());
+
+
+        verify(userService).registerUser(any(RegisterUserDTO.class));
     }
 }

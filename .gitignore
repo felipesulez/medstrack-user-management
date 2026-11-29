@@ -32,3 +32,19 @@ build/
 ### VS Code ###
 .vscode/
 docs/diagrams/*.png
+
+# Generated project snapshots
+medstrack-completo.zip
+medstrack_snapshot.txt
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# secretos y archivos locales
+.env*
+!.env.example
+medstrack_snapshot.txt
+generate_snapshot.sh
+*.zip
