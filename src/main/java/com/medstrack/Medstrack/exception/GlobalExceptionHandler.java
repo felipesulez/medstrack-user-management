@@ -76,6 +76,22 @@ public class GlobalExceptionHandler {
     }
 
     /**
+     * Handles a failed login. The message is the same whether the email
+     * does not exist or the password is wrong.
+     */
+    @ExceptionHandler(InvalidCredentialsException.class)
+    public ResponseEntity<ApiError> handleInvalidCredentials(InvalidCredentialsException ex) {
+        ApiError response = new ApiError(
+                false,
+                "INVALID_CREDENTIALS",
+                ex.getMessage(),
+                null
+        );
+
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(response);
+    }
+
+    /**
      * Handles unexpected exceptions that are not explicitly handled.
      */
     @ExceptionHandler(Exception.class)
